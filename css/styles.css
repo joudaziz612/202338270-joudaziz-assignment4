@@ -83,6 +83,42 @@ header p {
   margin: 8px 0 16px;
 }
 
+/* Typing animation */
+.typing-line {
+  min-height: 1.7em; /* keeps the header from jumping when the text is empty */
+}
+
+#typedText {
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background-color: #e75480;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* Hidden on screen, but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* Greeting / visitor name */
 .greeting-box {
   margin-bottom: 10px;
@@ -485,5 +521,9 @@ footer p {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .typing-cursor {
+    display: none;
   }
 }

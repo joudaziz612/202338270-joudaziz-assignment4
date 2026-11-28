@@ -471,6 +471,57 @@ setInterval(function () {
 }, 1000);
 
 /* =========================================
+   9) Typing Animation (header)
+   Types each role letter by letter, waits, deletes it,
+   then moves on to the next role (and repeats forever).
+   ========================================= */
+const typedText = document.getElementById("typedText");
+const roles = [
+  "Junior Computer Science Student",
+  "Aspiring Cybersecurity Analyst",
+  "Problem Solver",
+  "Fashion & Design Lover"
+];
+
+const TYPE_SPEED = 100;    // milliseconds per letter while typing
+const DELETE_SPEED = 30;  // milliseconds per letter while deleting
+const PAUSE_TIME = 2200;  // how long a full role stays on screen
+const NEXT_ROLE_DELAY = 500;
+
+let roleIndex = 0;
+let letterCount = roles[0].length; // the first role is already written in the HTML
+let isDeleting = true;             // so the first move is to delete it
+
+function typeLoop() {
+  const currentRole = roles[roleIndex];
+
+  // Add or remove one letter
+  letterCount += isDeleting ? -1 : 1;
+  typedText.textContent = currentRole.slice(0, letterCount);
+
+  let delay = isDeleting ? DELETE_SPEED : TYPE_SPEED + Math.random() * 60;
+
+  if (!isDeleting && letterCount === currentRole.length) {
+    // Finished typing: wait, then start deleting
+    isDeleting = true;
+    delay = PAUSE_TIME;
+  } else if (isDeleting && letterCount === 0) {
+    // Finished deleting: move to the next role
+    isDeleting = false;
+    roleIndex = (roleIndex + 1) % roles.length; // % goes back to 0 after the last role
+    delay = NEXT_ROLE_DELAY;
+  }
+
+  setTimeout(typeLoop, delay);
+}
+
+// Respect visitors who turned on "reduce motion" in their device settings
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion) {
+  setTimeout(typeLoop, PAUSE_TIME);
+}
+
+/* =========================================
    Start-up: restore saved state when the page loads
    ========================================= */
 const savedName = loadValue("visitorName");
