@@ -128,6 +128,10 @@ function showSection(sectionId) {
   });
 
   saveValue("lastSection", sectionId);
+  
+  // Animate the items inside the section that just opened (section 10)
+  const shownSection = document.getElementById(sectionId);
+  revealItems(shownSection.querySelectorAll(".project-card:not([hidden]), .skill-tag, .repo-card"));
 
   // Load GitHub data only when the visitor opens that section (saves requests)
   if (sectionId === "github") {
@@ -215,6 +219,9 @@ function updateProjects() {
   levelMessage.textContent = levelMessages[level];
   noProjects.hidden = visibleCards.length > 0;
   projectCount.textContent = "Showing " + visibleCards.length + " of " + projectCards.length + " projects";
+  
+  // Animate the matching cards in their new order (section 10)
+  revealItems(visibleCards);
 }
 
 [categoryFilter, levelFilter, sortOrder].forEach(function (control) {
@@ -280,6 +287,9 @@ function showRepositories(repos) {
 
   repoStatus.textContent = "Showing my " + repos.length + " portfolio assignments, newest first.";
   reposLoaded = true;
+  
+  // Animate the new repository cards (section 10)
+  revealItems(repoList.children);
 }
 
 async function loadRepositories() {
@@ -520,6 +530,38 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 if (!reduceMotion) {
   setTimeout(typeLoop, PAUSE_TIME);
 }
+
+
+/* =========================================
+   10) Staggered Reveal Animation
+   Items appear one after another instead of all at once.
+   Each item gets its position number (--order) and CSS uses it
+   to delay that item's animation a little more than the one before.
+   ========================================= */
+function revealItems(items) {
+  if (reduceMotion) {
+    return; // no animation for visitors who turned on "reduce motion"
+  }
+
+  const list = Array.from(items); // works for NodeList and HTMLCollection too
+
+  // Step 1: remove the class so the animation can play again
+  list.forEach(function (item) {
+    item.classList.remove("reveal");
+  });
+
+  // Step 2: reading offsetWidth makes the browser apply that change now,
+  // otherwise removing and adding the class at once would do nothing
+  void document.body.offsetWidth;
+
+  // Step 3: give each item its order number and start the animation
+  list.forEach(function (item, index) {
+    item.style.setProperty("--order", Math.min(index, 8));
+    item.classList.add("reveal");
+  });
+}
+
+
 
 /* =========================================
    Start-up: restore saved state when the page loads
