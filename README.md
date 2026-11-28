@@ -120,7 +120,7 @@ No installation or build tools are needed.
 
 | Device | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| Mobile | 100 | 95 | 100 | 100 |
+| Mobile | 100 | 100 | 100 | 100 |
 | Desktop | 100 | 100 | 100 | 100 |
 
 ![Lighthouse mobile results](assets/images/lighthouse-mobile.png)
