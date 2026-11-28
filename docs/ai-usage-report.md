@@ -51,7 +51,7 @@ I did **not** use any other AI tool (no ChatGPT, Copilot, or others) for this as
 - **Math in code:** using `log10` to work with very large numbers without errors.
 - **Case sensitivity:** `startsWith` is case-sensitive, so `J` and `j` are different.
 - **Git & deployment:** renaming a repository, updating the remote with `git remote set-url`, and deploying with GitHub Pages.
-- **Personal reflection:** _(write 2–3 sentences in your own words)_
+- **Personal reflection:** I'm most proud of the Cyber Corner, because it was the first time my code felt connected to the field I actually want to work in. The hardest part was `estimateCrackTime`, and I honestly felt lost at first, but when the log10 idea finally clicked, I realized I can understand hard code if I take it one line at a time. I also didn't know that some people browse websites using screen readers, and now I think about accessibility whenever I build something.
 
 ---
 
