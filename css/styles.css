@@ -89,7 +89,7 @@ header p {
 }
 
 #typedText {
-  color: var(--accent);
+  color:  #f2cf8f;
   font-weight: 600;
   letter-spacing: 0.5px;
 }
