@@ -92,7 +92,7 @@ I did **not** use any other AI tool (no ChatGPT, Copilot, or others) for this as
 
 ## 6. AI Use for the Presentation
 
-I used Claude (C01) to plan the structure, timing, and talking points of my video. I wrote nothing word-for-word from it: I recorded the screen, spoke in my own words, and narrated the video myself. No AI was used for the voice or video editing.
+I used Claude (C01) to plan the structure and timing of my video, to draft a script for each part, and to create a 4-slide presentation (A08). I rehearsed the script and rephrased it in my own words. I recorded the screen and narrated the video myself using Microsoft Teams. No AI was used for the voice or video editing.
 ---
 
 ## 7. AI Usage Declaration

@@ -64,7 +64,8 @@ No frameworks or libraries are used.
 │   ├── ai-usage-report.md
 │   └── technical-documentation.md
 ├── presentation/
-│   └── demo-video.mp4
+│   ├── slides.pdf
+│   └── video-link.md
 └── .gitignore
 ```
 
