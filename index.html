@@ -38,6 +38,7 @@
       <button type="button" class="section-btn" data-section="projects" aria-pressed="false">Projects</button>
       <button type="button" class="section-btn" data-section="github" aria-pressed="false">GitHub</button>
       <button type="button" class="section-btn" data-section="skills" aria-pressed="false">My Skills</button>
+            <button type="button" class="section-btn" data-section="cyber" aria-pressed="false">Cyber Corner</button>
       <button type="button" class="section-btn" data-section="contact" aria-pressed="false">Contact</button>
     </nav>
 
@@ -262,6 +263,74 @@
       </div>
     </section>
 
+        <!-- Cyber Corner: password strength checker (script.js, section 11) -->
+    <section id="cyber" class="portfolio-section" hidden>
+      <h2>Cyber Corner 🔐</h2>
+
+            <!-- Intro: who I am and why I built this tool -->
+      <div class="cyber-intro">
+        <h3>Why I built this</h3>
+        <p>
+          Hi! 👋 Cybersecurity is the field I want to build my career in.
+          While learning about it, I kept seeing that weak passwords are one of the
+          most common ways accounts get hacked. So I decided to turn what I learned
+          into something useful that anyone can try.
+        </p>
+        <p>
+          This is my first security project. I built it step by step while learning
+          JavaScript, and it took a lot of testing to get it working the way I wanted.
+        </p>
+        <p>
+          <strong>This is not a game.</strong> It's a helper to guide you in creating
+          a stronger password of your own. As you type, it shows how strong your password is,
+          which rules it meets, and roughly how long a hacker would need to guess it.
+        </p>
+
+        <h3>How to try it</h3>
+        <ul>
+          <li>Type a <strong>practice</strong> password, not one you really use.</li>
+          <li>Watch the bar, the checklist, and the crack time change as you type.</li>
+          <li>Keep changing it until every rule shows ✓.</li>
+        </ul>
+
+        <p class="intro-cta">
+          Give it a try and tell me what you think! If you have feedback or ideas,
+          send me a message in the Contact section 💬
+        </p>
+      </div>
+
+      <h3>Try it yourself</h3>
+
+      <p class="privacy-note">
+        🔒 Your password never leaves your browser. It is not saved or sent anywhere.
+      </p>
+
+      <label for="passwordInput">Try a password</label>
+      <div class="password-row">
+        <input type="password" id="passwordInput" maxlength="64" autocomplete="off"
+          spellcheck="false" aria-describedby="strengthLabel crackTime">
+        <button type="button" id="togglePassword" class="toggle-btn" aria-pressed="false">Show</button>
+      </div>
+
+      <div class="strength-meter" aria-hidden="true">
+        <div id="strengthBar" class="strength-bar"></div>
+      </div>
+      <p id="strengthLabel" class="strength-label" role="status" aria-live="polite">
+        Start typing to check your password.
+      </p>
+      <p id="crackTime" class="crack-time"></p>
+
+      <h3>Checklist</h3>
+      <ul class="password-rules">
+        <li data-rule="length">At least 12 characters</li>
+        <li data-rule="lower">A lowercase letter (a–z)</li>
+        <li data-rule="upper">An uppercase letter (A–Z)</li>
+        <li data-rule="number">A number (0–9)</li>
+        <li data-rule="symbol">A symbol (like ! @ # $)</li>
+        <li data-rule="common">Not a common password or pattern</li>
+      </ul>
+    </section>
+     
     <!-- Contact Section -->
     <section id="contact" class="portfolio-section" hidden>
       <h2>Contact Me</h2>

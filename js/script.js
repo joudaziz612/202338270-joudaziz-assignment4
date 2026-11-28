@@ -131,7 +131,7 @@ function showSection(sectionId) {
   
   // Animate the items inside the section that just opened (section 10)
   const shownSection = document.getElementById(sectionId);
-  revealItems(shownSection.querySelectorAll(".project-card:not([hidden]), .skill-tag, .repo-card"));
+  revealItems(shownSection.querySelectorAll(".project-card:not([hidden]), .skill-tag, .repo-card, .password-rules li"));
 
   // Load GitHub data only when the visitor opens that section (saves requests)
   if (sectionId === "github") {
@@ -561,7 +561,138 @@ function revealItems(items) {
   });
 }
 
+/* =========================================
+   11) Cyber Corner: Password Strength Checker
+   Everything happens inside the browser: the password is never
+   saved (no localStorage) and never sent anywhere (no fetch).
+   ========================================= */
+const passwordInput = document.getElementById("passwordInput");
+const togglePassword = document.getElementById("togglePassword");
+const strengthBar = document.getElementById("strengthBar");
+const strengthLabel = document.getElementById("strengthLabel");
+const crackTime = document.getElementById("crackTime");
+const ruleItems = document.querySelectorAll(".password-rules li");
 
+// Passwords and patterns that attackers always try first
+const COMMON_PASSWORDS = [
+  "password", "123456", "qwerty", "abc123", "111111", "iloveyou",
+  "admin", "welcome", "letmein", "monkey", "dragon", "football",
+  // Added: passwords common in Saudi Arabia and among students
+  "kfupm", "saudi", "riyadh", "ksa", "vision2030", "1q2w3e", "000000"
+];
+
+// Index = score (0 to 6), value = strength level (0 to 4)
+const SCORE_TO_LEVEL = [0, 0, 1, 1, 2, 3, 4];
+const LEVEL_NAMES = ["Very weak 😟", "Weak 😕", "Medium 😐", "Strong 🙂", "Very strong 💪"];
+function looksCommon(password) {
+  const lower = password.toLowerCase();
+
+  const hasCommonWord = COMMON_PASSWORDS.some(function (word) {
+    return lower.includes(word);
+  });
+  const hasRepeats = /(.)\1\1/.test(password); // same character 3 times: "aaa", "111"
+  const hasSequence = /1234|2345|3456|4567|5678|6789|abcd|qwer|asdf/.test(lower);
+
+  return hasCommonWord || hasRepeats || hasSequence;
+}
+
+// Returns true/false for each rule in the checklist
+function checkPassword(password) {
+  return {
+    length: password.length >= 12,
+    lower: /[a-z]/.test(password),
+    upper: /[A-Z]/.test(password),
+    number: /[0-9]/.test(password),
+    symbol: /[^A-Za-z0-9]/.test(password), // anything that is not a letter or number
+    common: !looksCommon(password)
+  };
+}
+
+// Rough estimate: an attacker trying 10 billion guesses per second
+function estimateCrackTime(password, checks) {
+  if (!checks.common) {
+    return "instantly"; // common passwords are guessed first
+  }
+
+  // How many different characters could be in each position
+  let poolSize = 0;
+  if (checks.lower) poolSize += 26;
+  if (checks.upper) poolSize += 26;
+  if (checks.number) poolSize += 10;
+  if (checks.symbol) poolSize += 33;
+
+  // Possible passwords = poolSize ^ length. This number gets huge,
+  // so we work with log10 (the number of digits) instead.
+  const GUESSES_PER_SECOND = 1e10;
+  const log10Seconds = password.length * Math.log10(poolSize) - Math.log10(GUESSES_PER_SECOND);
+
+  const YEAR = 365 * 24 * 60 * 60;
+  if (log10Seconds > Math.log10(1e6 * YEAR)) {
+    return "more than a million years";
+  }
+
+  const seconds = Math.pow(10, log10Seconds);
+  const units = [
+    ["year", YEAR],
+    ["day", 24 * 60 * 60],
+    ["hour", 60 * 60],
+    ["minute", 60],
+    ["second", 1]
+  ];
+
+  for (const [name, size] of units) {
+    if (seconds >= size) {
+      const amount = Math.round(seconds / size);
+      return "about " + amount.toLocaleString("en-US") + " " + name + (amount === 1 ? "" : "s");
+    }
+  }
+  return "instantly"; // less than 1 second
+}
+
+function updateStrength() {
+  const password = passwordInput.value;
+
+  // Empty box: go back to the starting state
+  if (password === "") {
+    strengthBar.style.width = "0";
+    strengthBar.removeAttribute("data-level");
+    strengthLabel.textContent = "Start typing to check your password.";
+    crackTime.textContent = "";
+    ruleItems.forEach(function (item) {
+      item.classList.remove("met");
+    });
+    return;
+  }
+
+  const checks = checkPassword(password);
+
+  // Tick or cross each rule in the checklist
+  ruleItems.forEach(function (item) {
+    item.classList.toggle("met", checks[item.dataset.rule]);
+  });
+
+  // Score = how many rules passed. A common password can never be strong.
+  let score = Object.values(checks).filter(Boolean).length;
+  if (!checks.common) {
+    score = Math.min(score, 1);
+  }
+
+  const level = SCORE_TO_LEVEL[score];
+  strengthBar.dataset.level = level;
+  strengthBar.style.width = (level + 1) * 20 + "%";
+  strengthLabel.textContent = "Strength: " + LEVEL_NAMES[level];
+  crackTime.textContent = "Estimated time to crack: " + estimateCrackTime(password, checks);
+}
+
+passwordInput.addEventListener("input", updateStrength);
+
+// Show / hide the password
+togglePassword.addEventListener("click", function () {
+  const willShow = passwordInput.type === "password";
+  passwordInput.type = willShow ? "text" : "password";
+  togglePassword.textContent = willShow ? "Hide" : "Show";
+  togglePassword.setAttribute("aria-pressed", String(willShow));
+});
 
 /* =========================================
    Start-up: restore saved state when the page loads

@@ -459,6 +459,123 @@ textarea {
   color: var(--success);
 }
 
+/* Intro card above the tool */
+.cyber-intro {
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  background-color: var(--card);
+  border-radius: 10px;
+}
+
+.cyber-intro h3:first-child {
+  margin-top: 0; /* no extra space at the top of the card */
+}
+
+.cyber-intro ul {
+  padding-left: 20px;
+}
+
+.intro-cta {
+  margin-bottom: 0;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+/* Cyber Corner: password strength checker */
+.privacy-note {
+  padding: 10px 14px;
+  border-left: 4px solid var(--accent);
+  background-color: var(--details);
+  border-radius: 6px;
+}
+
+.password-row {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 14px;
+}
+
+.password-row input {
+  flex: 1;
+  min-width: 0; /* lets the input shrink on small phones */
+  padding: 12px;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+}
+
+.toggle-btn {
+  padding: 0 16px;
+  border: 1px solid var(--input-border);
+  background-color: transparent;
+  color: var(--heading);
+}
+
+.strength-meter {
+  height: 10px;
+  background-color: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.strength-bar {
+  width: 0;
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s, background-color 0.3s;
+}
+
+/* One color for each strength level (set by JavaScript in data-level) */
+.strength-bar[data-level="0"] { background-color: #d92d20; }
+.strength-bar[data-level="1"] { background-color: #f79009; }
+.strength-bar[data-level="2"] { background-color: #eaaa08; }
+.strength-bar[data-level="3"] { background-color: #66c61c; }
+.strength-bar[data-level="4"] { background-color: #16a34a; }
+
+.strength-label {
+  margin: 10px 0 0;
+  font-weight: bold;
+}
+
+.crack-time {
+  margin: 2px 0 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.password-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.password-rules li {
+  padding: 8px 12px;
+  background-color: var(--card);
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.password-rules li::before {
+  content: "✗ ";
+  color: var(--error);
+  font-weight: bold;
+}
+
+.password-rules li.met {
+  color: var(--text);
+}
+
+.password-rules li.met::before {
+  content: "✓ ";
+  color: var(--success);
+}
+
 /* Footer */
 footer {
   text-align: center;
