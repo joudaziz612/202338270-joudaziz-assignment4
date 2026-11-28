@@ -153,7 +153,10 @@ Tested on the live GitHub Pages website:
 
 ## 🎥 Presentation
 
-A 5–7 minute video demonstration of the website: [`presentation/demo-video.mp4`](presentation/demo-video.mp4)
+A 5–7 minute video demonstration of the website:
+
+- ▶️ [Watch online](https://drive.google.com/file/d/1akv1c5vaxWOxvrD5BfE32NHPpBjWaAwk/view?usp=sharing)
+- 📁 [Download from the repository](presentation/demo-video.mp4)
 
 ---
 
